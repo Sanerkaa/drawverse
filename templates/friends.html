@@ -1,0 +1,53 @@
+{% extends 'base.html' %}{% block title %}Друзья — Draw Verse{% endblock %}{% block content %}
+<main class="panel">{% if not confirmed %}<h1>Подтверди почту<span class="brand-dot">.</span>
+</h1>
+<div class="notice">
+<p><strong>Почта не подтверждена.</strong> {% if mail_delivery_failed %}Письмо пока не отправлено: почтовый сервис недоступен. Попробуй позже.{% else %}Проверь письмо со ссылкой на {{ email }} и папку «Спам».{% endif %}</p>
+<form method="post" action="{% url 'resend_confirmation' %}">{% csrf_token %}<button class="button light" type="submit">Отправить письмо ещё раз</button>
+</form>
+</div>
+<p class="small-note">Пока по ссылке не перейдёшь, друзья не откроются: так чужой человек не заведёт аккаунт на твою почту. Рисовать и звать по ссылке можно и без этого.</p>{% else %}<h1>Друзья<span class="brand-dot">.</span>
+</h1>
+{% if just_confirmed %}<p class="works-note">Почта {{ email }} подтверждена — друзья открыты.</p>{% endif %}
+{% if invites %}<h2>Зовут рисовать</h2>
+<ul class="card-list">{% for row in invites %}<li>
+<span>{{ row.from_user.username }} — «{{ row.room.title }}»</span>
+<a class="button dark" href="{% url 'room' row.room.code %}">Пойти ↗</a>
+<form method="post" action="{% url 'hide_invite' row.pk %}">{% csrf_token %}<button class="button light" type="submit">Скрыть</button>
+</form>
+</li>{% endfor %}</ul>{% endif %}
+<form class="search-row" method="get">
+<input id="q" name="q" type="text" value="{{ query }}" maxlength="150" autocomplete="off" placeholder="имя друга">
+<button class="button dark" type="submit">Найти</button>
+</form>
+{% if query %}{% if found %}<ul class="card-list">{% for person in found %}<li>
+<span class="avatar">{% if person.avatar %}<img src="{% url 'avatar' person.username %}?v={{ person.avatar.updated_at|date:'U' }}" alt="">{% else %}{{ person.username|first|upper }}{% endif %}</span>
+<span>{{ person.username }}</span>
+<form method="post" action="{% url 'add_friend' %}">{% csrf_token %}<input type="hidden" name="username" value="{{ person.username }}">
+<button class="button light" type="submit">Позвать в друзья</button>
+</form>
+</li>{% endfor %}</ul>{% else %}<p class="small-note">Никого нового с таким именем. Возможно, вы уже друзья или заявка уже отправлена.</p>{% endif %}{% endif %}
+{% if incoming %}<h2>Хотят дружить</h2>
+<ul class="card-list">{% for row in incoming %}<li>
+<span>{{ row.from_user.username }}</span>
+<form method="post" action="{% url 'answer_request' row.pk %}">{% csrf_token %}<input type="hidden" name="action" value="accept">
+<button class="button dark" type="submit">Принять</button>
+</form>
+<form method="post" action="{% url 'answer_request' row.pk %}">{% csrf_token %}<input type="hidden" name="action" value="decline">
+<button class="button light" type="submit">Отклонить</button>
+</form>
+</li>{% endfor %}</ul>{% endif %}
+<h2>Мои друзья</h2>
+{% if friends %}<ul class="card-list">{% for item in friends %}<li>
+<span class="avatar">{% if item.person.avatar %}<img src="{% url 'avatar' item.person.username %}?v={{ item.person.avatar.updated_at|date:'U' }}" alt="">{% else %}{{ item.person.username|first|upper }}{% endif %}</span>
+<span>{{ item.person.username }}</span>
+<form method="post" action="{% url 'drop_friend' item.pk %}">{% csrf_token %}<button class="button light" type="submit">Убрать из друзей</button>
+</form>
+</li>{% endfor %}</ul>{% else %}<p class="small-note">Пока пусто. Найди кого-нибудь по имени выше или нажми на кружок участника в комнате.</p>{% endif %}
+{% if outgoing %}<h2>Ждут ответа</h2>
+<ul class="card-list">{% for row in outgoing %}<li>
+<span>{{ row.to_user.username }}</span>
+<form method="post" action="{% url 'drop_friend' row.pk %}">{% csrf_token %}<button class="button light" type="submit">Отозвать</button>
+</form>
+</li>{% endfor %}</ul>{% endif %}{% endif %}</main>
+{% endblock %}

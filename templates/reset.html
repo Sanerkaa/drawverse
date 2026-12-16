@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Новый пароль — Draw Verse{% endblock %}{% block content %}
+<main class="panel auth">
+<div class="auth-card">{% include '_faces.html' %}<div class="auth-form">{% if expired %}<h1>Ссылка устарела<span class="brand-dot">.</span>
+</h1>
+<p class="lead-note">Ссылка на новый пароль работает сутки и только один раз.</p>
+<a class="button dark" href="{% url 'forgot_password' %}">Запросить ещё раз ↗</a>{% else %}<h1>Новый пароль<span class="brand-dot">.</span>
+</h1>
+<p class="lead-note">Придумай пароль для аккаунта {{ person.username }}.</p>
+{% if form.non_field_errors %}<p class="form-error">{{ form.non_field_errors|join:' ' }}</p>{% endif %}
+<form method="post">{% csrf_token %}{% for field in form %}<div class="field">
+<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<span class="helptext">{{ field.help_text|safe }}</span>{% endif %}{% if field.errors %}<span class="form-error">{{ field.errors|join:' ' }}</span>{% endif %}
+</div>{% endfor %}<button class="button dark" type="submit">Сохранить пароль ↗</button>
+</form>{% endif %}</div>
+</div>
+</main>
+{% endblock %}{% block scripts %}<script src="{% static 'js/faces.js' %}">
+</script>{% endblock %}

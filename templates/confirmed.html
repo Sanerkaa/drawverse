@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block title %}Подтверждение почты — Draw Verse{% endblock %}{% block content %}
+<main class="panel">
+{% if expired %}<div class="eyebrow">ССЫЛКА НЕ ПОДОШЛА</div>
+<h1>Ссылка устарела<span class="brand-dot">.</span>
+</h1>
+<p class="intro">Она работает сутки и только один раз. Зайди в аккаунт и запроси новое письмо — это займёт секунду.</p>
+<a class="button dark" href="{% url 'friends' %}">К друзьям ↗</a>
+{% else %}<div class="eyebrow">ВСЁ СОШЛОСЬ</div>
+<h1>Почта подтверждена<span class="brand-dot">.</span>
+</h1>
+<p class="intro">Готово, {{ person.username }}. Теперь можно искать своих и звать их рисовать.</p>
+<a class="button dark" href="{% url 'friends' %}">К друзьям ↗</a>
+{% endif %}
+</main>
+{% endblock %}

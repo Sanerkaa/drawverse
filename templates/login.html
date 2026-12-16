@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Вход — Draw Verse{% endblock %}{% block content %}
+<main class="panel auth">
+<div class="auth-card">{% include '_faces.html' %}<div class="auth-form">
+<h1>С возвращением<span class="brand-dot">.</span>
+</h1>
+{% if reset %}<p class="lead-note">Пароль сменён — входи с новым.</p>{% endif %}
+{% if locked %}<p class="form-error">Слишком много попыток входа. Подожди несколько минут и попробуй снова.</p>{% endif %}
+{% if form.non_field_errors %}<p class="form-error">{{ form.non_field_errors|join:' ' }}</p>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+{% for field in form %}<div class="field">
+<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<span class="form-error">{{ field.errors|join:' ' }}</span>{% endif %}
+</div>{% endfor %}<button class="button dark" type="submit">Войти ↗</button>
+</form>
+<p class="switch-note">Ещё нет аккаунта? <a class="text-link" href="{% url 'register' %}">Завести ↗</a>
+</p>
+<p class="switch-note">Забыл пароль? <a class="text-link" href="{% url 'forgot_password' %}">Пришлём ссылку ↗</a>
+</p>
+</div>
+</div>
+</main>
+{% endblock %}{% block scripts %}<script src="{% static 'js/faces.js' %}">
+</script>{% endblock %}

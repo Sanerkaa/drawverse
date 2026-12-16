@@ -1,0 +1,37 @@
+[Unit]
+Description=Draw Verse
+# База и слой сообщений должны подняться раньше: без них сайт стартует, но
+# первые запросы уйдут в пустоту.
+After=network.target postgresql.service redis-server.service
+
+[Service]
+User=draw
+Group=draw
+WorkingDirectory=/srv/draw-together
+# Значение по умолчанию нарочно самое осторожное: один рабочий годится при
+# любой базе. Строка в .env его перебьёт — файл читается следующим.
+Environment=WEB_WORKERS=1
+EnvironmentFile=/srv/draw-together/.env
+# gunicorn с рабочими uvicorn, а не daphne: WebSocket умеют оба, но daphne —
+# всегда один процесс, а здесь их несколько. Ядро на боксе одно, так что
+# прибавка не в скорости: упавший рабочий больше не уносит с собой весь сайт,
+# и один тяжёлый запрос не держит остальных.
+ExecStart=/srv/draw-together/.venv/bin/gunicorn config.asgi:application \
+    --worker-class uvicorn.workers.UvicornWorker \
+    --workers ${WEB_WORKERS} \
+    --bind 127.0.0.1:8000 \
+    --timeout 120 \
+    --graceful-timeout 30 \
+    --error-logfile -
+Restart=always
+RestartSec=3
+# Потолок памяти на всю службу. Памяти на боксе меньше гигабайта, и делить её
+# приходится с базой: если рабочие её съедят, пусть ядро прибьёт рабочего —
+# gunicorn поднимет его заново, — а не базу, которую поднимать некому.
+MemoryAccounting=yes
+MemoryMax=320M
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

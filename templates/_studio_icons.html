@@ -1,0 +1,78 @@
+{% comment %}Иконки инструментов. Одним набором на холст и на игру: инструменты
+там одни и те же, и рисовать их дважды незачем. Все в сетке 24×24.
+
+Кисть, ластик и пипетка раскрашены как предметы, которыми они и являются, —
+так их находят взглядом, не вчитываясь. Фигуры и служебные значки оставлены
+обводкой currentColor: цвет берут от кнопки и темнеют, когда она нажата.{% endcomment %}
+<svg class="sprite" aria-hidden="true">
+<symbol id="tool-brush" viewBox="0 0 24 24">
+<path d="M19.5 4.5c-3.7 1.4-7.4 4.6-9.7 7.8" fill="none" stroke="#8a7f6d" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M9.8 12.3c1.5.4 2.4 1.5 2.4 3 0 1.9-1.7 3.1-3.7 3.1-1.5 0-2.5-.4-3.3-.9 1.1-.5 1.4-1.2 1.6-2.2.3-1.8 1.5-3.2 3-3z" fill="#e5b947" stroke="#a9791a" stroke-width="1.4" stroke-linejoin="round"/>
+</symbol>
+<symbol id="tool-line" viewBox="0 0 24 24">
+<path d="M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="5" cy="19" r="1.8" fill="currentColor"/>
+<circle cx="19" cy="5" r="1.8" fill="currentColor"/>
+</symbol>
+<symbol id="tool-rect" viewBox="0 0 24 24">
+<rect x="4.5" y="6.5" width="15" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+</symbol>
+<symbol id="tool-ellipse" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+</symbol>
+<symbol id="tool-fill" viewBox="0 0 24 24">
+<path d="M10.2 3.6 4.9 8.9a1.6 1.6 0 0 0 0 2.3l5.6 5.6a1.6 1.6 0 0 0 2.3 0l5.3-5.3z" fill="#5350b9" stroke="#3c3a8c" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M8.6 5.2 7 3.6" stroke="#8a7f6d" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M19.6 14.4c1 1.3 1.6 2.3 1.6 3a1.6 1.6 0 1 1-3.2 0c0-.7.6-1.7 1.6-3z" fill="#ee9cb6" stroke="#b05f7c" stroke-width="1.3" stroke-linejoin="round"/>
+</symbol>
+<symbol id="tool-eraser" viewBox="0 0 24 24">
+<path d="M8.6 19.5 4.2 15a1.6 1.6 0 0 1 0-2.3l8-8a1.6 1.6 0 0 1 2.3 0l4.4 4.4a1.6 1.6 0 0 1 0 2.3l-8 8z" fill="#ee9cb6" stroke="#b05f7c" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M8.6 19.5H19" stroke="#8a7f6d" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M9.4 7.6 16.4 14.6" stroke="#b05f7c" stroke-width="1.4"/>
+</symbol>
+<symbol id="tool-pick" viewBox="0 0 24 24">
+<path d="M16.2 4.1a2.4 2.4 0 0 1 3.4 3.4l-1.6 1.6-3.4-3.4z" fill="#e5b947" stroke="#a9791a" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="m13 7.3 3.7 3.7-7 7H6v-3.7z" fill="#5350b9" stroke="#3c3a8c" stroke-width="1.4" stroke-linejoin="round"/>
+</symbol>
+<symbol id="tool-undo" viewBox="0 0 24 24">
+<path d="M5 11V6M5 11h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.6 11.6A6.6 6.6 0 1 1 8 18.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+<symbol id="tool-redo" viewBox="0 0 24 24">
+<path d="M19 11V6M19 11h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.4 11.6A6.6 6.6 0 1 0 16 18.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+<symbol id="tool-clear" viewBox="0 0 24 24">
+<path d="M5 7h14M10 7V5.4c0-.5.4-.9.9-.9h2.2c.5 0 .9.4.9.9V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M6.6 7 7.5 19a1 1 0 0 0 1 .9h7a1 1 0 0 0 1-.9L17.4 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+</symbol>
+<symbol id="tool-plus" viewBox="0 0 24 24">
+<path d="M12 5.5v13M5.5 12h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+<symbol id="tool-grip" viewBox="0 0 24 24">
+<circle cx="9.5" cy="7" r="1.5" fill="currentColor"/>
+<circle cx="14.5" cy="7" r="1.5" fill="currentColor"/>
+<circle cx="9.5" cy="12" r="1.5" fill="currentColor"/>
+<circle cx="14.5" cy="12" r="1.5" fill="currentColor"/>
+<circle cx="9.5" cy="17" r="1.5" fill="currentColor"/>
+<circle cx="14.5" cy="17" r="1.5" fill="currentColor"/>
+</symbol>
+<symbol id="tool-shown" viewBox="0 0 24 24">
+<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="12" cy="12" r="3" fill="currentColor"/>
+</symbol>
+<symbol id="tool-hidden" viewBox="0 0 24 24">
+<path d="M2.5 12S6 5.8 12 5.8c1.6 0 3 .4 4.2 1M21.5 12s-3.5 6.2-9.5 6.2c-1.7 0-3.1-.5-4.3-1.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M9.6 9.7a3.1 3.1 0 0 0 4.3 4.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M4.5 19.5 19.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+<symbol id="tool-rename" viewBox="0 0 24 24">
+<path d="M15.4 4.9a1.9 1.9 0 0 1 2.7 2.7L9 16.7l-3.5.8.8-3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+</symbol>
+<symbol id="tool-remove" viewBox="0 0 24 24">
+<path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+<symbol id="tool-triangle" viewBox="0 0 24 24"><path d="M12 4 21 20H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="tool-diamond" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="tool-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="tool-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol></svg>

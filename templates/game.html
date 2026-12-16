@@ -1,0 +1,173 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Испорченный телефон — Draw Verse{% endblock %}{% block content %}{% include '_studio_icons.html' %}
+<main class="studio game" data-api="{% url 'game' room.code %}" data-join="{% url 'game_join' room.code %}" data-start="{% url 'game_start' room.code %}" data-hand-in="{% url 'game_hand_in' room.code %}" data-albums="{% url 'game_albums' room.code %}" data-again="{% url 'game_again' room.code %}" data-invite="{% url 'invite' room.code %}" data-phrase-seconds="{{ phrase_seconds }}" data-drawing-seconds="{{ drawing_seconds }}">
+<svg class="sprite" aria-hidden="true">
+<symbol id="icon-note" viewBox="0 0 24 24">
+<path d="M5 3h14v18l-7-3.5L5 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M8.5 8h7M8.5 11.5h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+<symbol id="icon-brush" viewBox="0 0 24 24">
+<path d="M20 4.5c-4 1.5-8 5-10.5 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M9.5 13c1.6.4 2.6 1.6 2.6 3.2 0 2-1.8 3.3-4 3.3-1.6 0-2.7-.4-3.6-1 1.2-.5 1.5-1.3 1.7-2.4.3-1.9 1.6-3.4 3.3-3.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+</symbol>
+<symbol id="icon-guess" viewBox="0 0 24 24">
+<path d="M4 5h16v11H12l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M9.7 8.6c.3-1 1.2-1.6 2.3-1.6 1.3 0 2.2.8 2.2 1.9 0 1.5-2 1.6-2 3M12 13.6v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+</svg>
+<div class="studio-heading">
+<div>
+<h1>Испорченный телефон<span class="brand-dot">.</span>
+</h1>
+</div>
+<div class="studio-actions">
+<a class="button light" href="{% url 'room' room.code %}">Холст ↗</a>
+<button id="share" class="button light">Позвать ↗</button>
+</div>
+</div>
+<section id="lobby" class="game-screen" hidden>
+<div class="lobby-grid">
+<div>
+<div class="game-join">
+<input id="player-name" type="text" maxlength="24" placeholder="твоё имя" autocomplete="nickname" value="{% if user.is_authenticated %}{{ user.username|slice:':24' }}{% endif %}">
+<button id="join" class="button dark">За стол ↗</button>
+</div>
+<div id="seats" class="seats"></div>{% if company %}<div class="game-call">
+<label class="tool-label" for="friend">Позвать друга</label>
+<div class="game-call-row">
+<select id="friend">{% for item in company %}<option value="{{ item.person.username }}">{{ item.person.username }}</option>{% endfor %}</select>
+<button id="call-friend" class="button light">Позвать &#9993;</button>
+</div>
+<p class="small-note" id="call-note">Приглашение придёт ему на страницу друзей.</p>
+</div>{% endif %}
+<div class="game-start">
+<button id="start" class="button dark" hidden>Начать ↗</button>
+<p class="small-note" id="lobby-note"></p>
+</div>
+</div>
+<div class="lobby-art">{% include '_howto.html' %}</div>
+</div>
+</section>
+<section id="turn" class="game-screen" hidden>
+<div class="game-bar">
+<span class="phase-badge">
+<svg class="phase-icon"><use id="phase-icon" href="#icon-note"/>
+</svg><strong id="phase-label"></strong>
+</span>
+<span class="dots" id="step-dots" aria-hidden="true"></span>
+<span class="dots hand-dots" id="hand-dots" role="img" aria-label="сколько человек уже сдали"></span>
+<span class="timer" id="timer">
+<svg viewBox="0 0 46 46">
+<circle class="timer-track" cx="23" cy="23" r="20"/>
+<circle class="timer-arc" id="timer-arc" cx="23" cy="23" r="20"/>
+</svg><span id="clock"></span>
+</span>
+<div class="game-hand-in">
+<p class="small-note" id="turn-note"></p>
+<button id="hand-in" class="button dark">Сдать ↗</button>
+</div>
+</div>
+<div id="source" class="game-source" hidden>
+<span class="tool-label" id="source-label"></span>
+<div class="paper-card">
+<p id="source-text" class="game-phrase" hidden></p>
+<canvas id="source-picture" width="1200" height="800" hidden aria-label="Рисунок, который нужно описать">
+</canvas>
+<p id="source-missed" class="chain-missed" hidden>пусто — не успели, придумай сам</p>
+</div>
+</div>
+<div id="phrase-task" class="game-task" hidden>
+<input id="phrase" class="game-input" type="text" maxlength="120" placeholder="кот играет на баяне" autocomplete="off">
+</div>
+<div id="drawing-task" class="game-draw" hidden>
+<div class="workspace">
+<aside class="toolbar">
+<section class="tool-section"><h2>Инструменты</h2><div class="tool-grid"><button class="tool-button" data-tool="brush" aria-pressed="true" title="Кисть" aria-label="Кисть"><svg><use href="#tool-brush"/></svg>
+</button>
+<button id="eraser" class="tool-button" data-tool="erase" aria-pressed="false" title="Ластик" aria-label="Ластик"><svg><use href="#tool-eraser"/></svg>
+</button>
+<button class="tool-button" data-tool="fill" aria-pressed="false" title="Заливка: закрасить область" aria-label="Заливка"><svg><use href="#tool-fill"/></svg>
+</button>
+<button class="tool-button tool-pick" data-tool="pick" aria-pressed="false" title="Пипетка: взять цвет с рисунка" aria-label="Пипетка"><svg><use href="#tool-pick"/></svg>
+</button></div></section>
+<section class="tool-section"><h2>Цвета</h2>
+<div class="swatches">
+<button data-color="#1d9e75" style="--swatch:#1d9e75" aria-pressed="false" title="Зелёный" aria-label="Зелёный">
+</button>
+<button data-color="#d85a30" style="--swatch:#d85a30" aria-pressed="false" title="Красный" aria-label="Красный">
+</button>
+<button data-color="#7f77dd" style="--swatch:#7f77dd" aria-pressed="false" title="Фиолетовый" aria-label="Фиолетовый">
+</button>
+<button data-color="#ef9f27" style="--swatch:#ef9f27" aria-pressed="false" title="Оранжевый" aria-label="Оранжевый">
+</button>
+<button data-color="#3e5ec6" style="--swatch:#3e5ec6" aria-pressed="false" title="Синий" aria-label="Синий">
+</button>
+<button data-color="#de7bae" style="--swatch:#de7bae" aria-pressed="false" title="Розовый" aria-label="Розовый">
+</button>
+<button data-color="#85bee8" style="--swatch:#85bee8" aria-pressed="false" title="Голубой" aria-label="Голубой">
+</button>
+<button data-color="#33312b" style="--swatch:#33312b" aria-pressed="false" title="Чёрный" aria-label="Чёрный">
+</button>
+<button data-color="#f4be82" style="--swatch:#f4be82" aria-pressed="false" title="Песочный" aria-label="Песочный">
+</button>
+</div>
+<div class="tool-row">
+<input id="color" type="color" value="#1d9e75" title="Свой цвет" aria-label="Свой цвет">
+<button id="clear" class="tool-button" title="Начать рисунок заново" aria-label="Начать рисунок заново"><svg><use href="#tool-clear"/></svg>
+</button>
+</div>
+</section><section class="tool-section"><h2>Фигуры</h2><div class="tool-grid"><button class="tool-button" data-tool="line" aria-pressed="false" title="Линия" aria-label="Линия"><svg><use href="#tool-line"/></svg></button>
+<button class="tool-button" data-tool="rect" aria-pressed="false" title="Прямоугольник" aria-label="Прямоугольник"><svg><use href="#tool-rect"/></svg></button>
+<button class="tool-button" data-tool="ellipse" aria-pressed="false" title="Эллипс" aria-label="Эллипс"><svg><use href="#tool-ellipse"/></svg></button>
+<button class="tool-button" data-tool="triangle" aria-pressed="false" title="Треугольник" aria-label="Треугольник"><svg><use href="#tool-triangle"/></svg></button>
+<button class="tool-button" data-tool="diamond" aria-pressed="false" title="Ромб" aria-label="Ромб"><svg><use href="#tool-diamond"/></svg></button>
+<button class="tool-button" data-tool="arrow" aria-pressed="false" title="Стрелка" aria-label="Стрелка"><svg><use href="#tool-arrow"/></svg></button>
+<button class="tool-button" data-tool="star" aria-pressed="false" title="Звезда" aria-label="Звезда"><svg><use href="#tool-star"/></svg></button></div>
+</section>
+<section class="tool-section"><h2>История</h2><div class="tool-row"><button id="undo" class="tool-button" title="Назад" aria-label="Назад"><svg><use href="#tool-undo"/></svg>
+</button>
+<button id="redo" class="tool-button" title="Вперёд" aria-label="Вперёд"><svg><use href="#tool-redo"/></svg>
+</button></div></section></aside>
+<div class="canvas-wrap">
+<canvas id="canvas" width="1200" height="800" aria-label="Холст для рисования мышью или пальцем">
+</canvas>
+</div>
+<aside class="deck" aria-label="Настройки рисования">
+<div class="deck-cell">
+<label class="tool-label" for="brush">Кисть</label>
+<select id="brush" class="tool-input">{% for item in brushes %}<option value="{{ item.0 }}">{{ item.1 }}</option>{% endfor %}</select>
+<canvas id="brush-sample" class="brush-sample" width="220" height="52" aria-hidden="true">
+</canvas>
+</div>
+<div class="deck-cell">
+<label class="tool-label" for="width">Толщина <output id="width-value">6</output>
+</label>
+<input id="width" type="range" min="1" max="40" value="6">
+</div>
+<div class="deck-cell">
+<label class="tool-label" for="alpha">Плотность <output id="alpha-value">100%</output>
+</label>
+<input id="alpha" type="range" min="10" max="100" value="100">
+</div>
+</aside>
+</div>
+</div>
+</section>
+<section id="final" class="game-screen" hidden>
+<div id="album-tabs" class="game-tabs"></div>
+<div id="chain" class="game-chain"></div>
+<div class="game-start">
+<button id="again" class="button dark" hidden>Сыграть ещё ↗</button>
+<p class="small-note" id="final-note"></p>
+</div>
+</section>
+<div class="studio-status">
+<span id="status" role="status">Заходим в игру…</span>
+</div>{% csrf_token %}</main>
+{% endblock %}{% block scripts %}<script src="{% static 'js/paint.js' %}">
+</script>
+<script src="{% static 'js/sliders.js' %}" defer>
+</script>
+<script src="{% static 'js/game.js' %}">
+</script>
+<script src="{% static 'js/howto.js' %}">
+</script><script src="{% static 'js/brush-picker.js' %}"></script>{% endblock %}

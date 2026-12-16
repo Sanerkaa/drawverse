@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Слишком часто — Draw Verse{% endblock %}{% block content %}
+<main class="panel">
+<div class="eyebrow">СЛИШКОМ ЧАСТО</div>
+<h1>Комнат набралось много<span class="brand-dot">.</span>
+</h1>
+<p class="intro">С этого адреса за последний час уже завели {{ allowed }} комнат. Это защита от потока пустых комнат, а не от тебя: попробуй через час — или вернись туда, где уже рисовали.</p>
+<div class="studio-actions">
+<a class="button dark" href="{% url 'home' %}">На главную ↗</a>{% if user.is_authenticated %}<a class="button light" href="{% url 'rooms_history' %}">Мои комнаты ↗</a>{% endif %}
+</div>
+</main>
+{% endblock %}

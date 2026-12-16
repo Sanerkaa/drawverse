@@ -1,0 +1,10 @@
+[Unit]
+Description=Ежедневная резервная копия базы Draw Verse
+
+[Timer]
+# За час до уборки комнат: если уборка удалит лишнее, вчерашняя копия уже снята.
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

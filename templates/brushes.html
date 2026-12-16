@@ -1,0 +1,110 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Мастерская кистей — Draw Verse{% endblock %}{% block meta %}{% include '_meta.html' with title='Мастерская кистей — Draw Verse' description='Собери свою кисть для рисования онлайн: кончик, толщина, дрожь, зерно и штампы из картинок, плюс шестнадцать готовых пресетов. Пробовать можно без аккаунта.' %}{% endblock %}{% block content %}
+<main class="panel workshop" data-api="{% url 'keep_brush' %}" data-signed="{% if user.is_authenticated %}1{% endif %}" data-limit="{{ limit }}">
+<h1>Мастерская кистей<span class="brand-dot">.</span>
+</h1>
+<div class="workshop-grid">
+<section class="brush-bench">
+<div class="deck-cell">
+<select id="start-from" class="tool-input" aria-label="С чего начать">
+<option value="">— выбрать заготовку —</option>
+<option value="soft">Мягкая</option>
+<option value="marker">Плоская широкая</option>
+<option value="dry">Сухая</option>
+<option value="pen">Перо</option>
+<option value="dust">Пыль</option>
+<option value="wash">Размывка</option>
+<option value="ink">Тушь</option>
+<option value="chalk">Мел</option>
+<option value="mist">Туман</option>
+<option value="ribbon">Лента</option>
+<option value="rough">Щетина</option>
+<option value="fine">Тонкое перо</option>
+<option value="star">Звёздочки</option>
+<option value="heart">Сердечки</option>
+<option value="leaf">Листочки</option>
+<option value="spark">Искры</option>
+</select>
+</div>
+<div class="deck-cell">
+<label class="tool-label" for="stamp-file">Кисть из картинки</label>
+<input id="stamp-file" type="file" accept="image/png,image/jpeg,image/webp">
+<button id="stamp-remove" type="button" class="tool-button" hidden>Убрать картинку</button>
+<span id="stamp-message" role="status"></span>
+</div>
+</section>
+<section class="brush-bench brush-settings" aria-label="Настройки кисти">
+<div id="stamp-settings" class="stamp-settings" hidden>
+<div class="deck-cell"><label class="tool-label" for="spacing">Расстояние <output id="spacing-value">100%</output></label><input id="spacing" type="range" min="0.2" max="4" step="0.1" value="1"></div>
+<div class="deck-cell"><label class="tool-label" for="scatter">Разброс <output id="scatter-value">0%</output></label><input id="scatter" type="range" min="0" max="2" step="0.1" value="0"></div>
+<div class="deck-cell"><label class="tool-label" for="count">Отпечатков за шаг <output id="count-value">1</output></label><input id="count" type="range" min="1" max="5" step="1" value="1"></div>
+<div class="deck-cell"><label class="tool-label" for="rotation">Случайный поворот <output id="rotation-value">0°</output></label><input id="rotation" type="range" min="0" max="180" step="5" value="0"></div>
+</div>
+<div class="deck-cell">
+<span class="tool-label">Кончик</span>
+<div class="tip-row">
+<button class="tool-button tool-wide" data-tip="round" aria-pressed="true">Круглый</button>
+<button class="tool-button tool-wide" data-tip="square" aria-pressed="false">Квадратный</button>
+<button class="tool-button tool-wide" data-tip="flat" aria-pressed="false">Плоский</button>
+</div>
+</div>
+<div class="deck-cell" id="angle-cell" hidden>
+<label class="tool-label" for="angle">Наклон кончика <output id="angle-value">135°</output>
+</label>
+<input id="angle" type="range" min="0" max="180" step="5" value="135">
+</div>
+<div class="deck-cell">
+<label class="tool-label" for="size">Толщина <output id="size-value">×1.0</output>
+</label>
+<input id="size" type="range" min="0.2" max="2" step="0.05" value="1">
+</div>
+<div class="deck-cell">
+<label class="tool-label" for="passes">Проходы <output id="passes-value">1</output>
+</label>
+<input id="passes" type="range" min="1" max="4" step="1" value="1">
+</div>
+<div class="deck-cell">
+<label class="tool-label" for="shake">Дрожь <output id="shake-value">0%</output>
+</label>
+<input id="shake" type="range" min="0" max="100" step="5" value="0">
+</div>
+<div class="deck-cell">
+<label class="tool-label" for="grain">Зерно <output id="grain-value">0%</output>
+</label>
+<input id="grain" type="range" min="0" max="100" step="5" value="0">
+</div>
+<div class="deck-cell">
+<label class="tool-label" for="fade">Плотность прохода <output id="fade-value">100%</output>
+</label>
+<input id="fade" type="range" min="5" max="100" step="5" value="100">
+</div>
+<details class="brush-picker brush-mine" id="my-block" open>
+<summary><span>Мои кисти</span></summary>
+<div id="my-list" class="brush-choices"></div>
+<p class="small-note" id="empty-note" hidden>Пока ни одной. Собери первую — она появится здесь и в списке кистей на холсте.</p>
+</details>
+</section>
+<section class="brush-sheet">
+<canvas id="sheet" width="1200" height="640" aria-label="Лист для проб: порисуй на нём мышью или пальцем">
+</canvas>
+<div class="sheet-row">
+<input id="color" type="color" value="#33312b" title="Цвет для примерки" aria-label="Цвет для примерки">
+<label class="tool-label sheet-width" for="width">Ширина линии <output id="width-value">10</output>
+</label>
+<input id="width" type="range" min="1" max="40" value="10">
+<button id="wipe" class="button light">Стереть лист</button>
+</div>
+<div class="sheet-keep">
+<input id="brush-title" type="text" maxlength="40" placeholder="имя кисти" autocomplete="off">
+<button id="keep" class="button dark">Сохранить ↗</button>
+</div>
+<p class="small-note" id="workshop-note">{% if not user.is_authenticated %}Чтобы кисть сохранилась, нужен аккаунт: <a class="text-link" href="{% url 'login' %}?next={% url 'brushes' %}">войти ↗</a>{% endif %}</p>
+</section>
+</div>
+{{ mine|json_script:"my-brushes" }}{% csrf_token %}</main>
+{% endblock %}{% block scripts %}<script src="{% static 'js/paint.js' %}">
+</script>
+<script src="{% static 'js/sliders.js' %}" defer>
+</script>
+<script src="{% static 'js/brush-picker.js' %}"></script>
+<script src="{% static 'js/brushes.js' %}">
+</script>{% endblock %}

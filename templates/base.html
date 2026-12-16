@@ -1,0 +1,48 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Draw Verse{% endblock %}</title>
+{# В поиск пускаем только открытые всем страницы: они сами заменяют этот блок #}
+{# описанием из _meta.html. Остальное — личное, а ссылка на комнату и вовсе ключ к ней. #}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% if verify_yandex %}<meta name="yandex-verification" content="{{ verify_yandex }}">{% endif %}
+{% if verify_google %}<meta name="google-site-verification" content="{{ verify_google }}">{% endif %}
+<link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="brand" href="/">
+<img class="brand-mark" src="{% static 'img/logo.png' %}" width="256" height="256" alt=""><span>Draw Verse</span>
+</a>
+<nav class="header-links">
+<a class="header-link" href="{% url 'solo' %}">Холст</a>
+<a class="header-link wide-only" href="{% url 'gallery' %}">Работы</a>
+<form class="header-form wide-only" method="post" action="{% url 'create_room' %}">{% csrf_token %}<input type="hidden" name="title" value="Наша мастерская">
+<button class="header-link link-button" type="submit">Комната</button>
+</form>
+<form class="header-form" method="post" action="{% url 'create_room' %}">{% csrf_token %}<input type="hidden" name="title" value="Испорченный телефон">
+<input type="hidden" name="next" value="play">
+<button class="header-link link-button" type="submit">Игра</button>
+</form>{% if user.is_authenticated %}<button id="profile-button" class="header-cta link-button" type="button" aria-expanded="false" aria-controls="profile-drawer">Профиль</button>{% else %}<a class="header-cta" href="{% url 'login' %}">Войти</a>{% endif %}
+</nav>
+</div>
+</header>{% if user.is_authenticated %}<aside id="profile-drawer" class="drawer" hidden>
+<div class="drawer-head">
+<strong>{{ user.username }}</strong>
+<button id="profile-close" class="link-button drawer-close" type="button" aria-label="Закрыть">✕</button>
+</div>
+<a class="drawer-link" href="{% url 'brushes' %}">Мастерская кистей</a>
+<a class="drawer-link" href="{% url 'friends' %}">Друзья</a>
+<a class="drawer-link" href="{% url 'rooms_history' %}">Комнаты</a>
+<a class="drawer-link" href="{% url 'profile' %}">Настроить профиль</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="drawer-link link-button" type="submit">Выйти</button>
+</form>
+</aside>
+<div id="profile-shade" class="drawer-shade" hidden>
+</div>{% endif %}{% block content %}{% endblock %}{% if user.is_authenticated %}<script src="{% static 'js/drawer.js' %}">
+</script>{% endif %}{% block scripts %}{% endblock %}</body>
+</html>

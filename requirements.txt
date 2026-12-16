@@ -1,0 +1,13 @@
+Django==5.2.17
+dj-database-url==3.1.2
+whitenoise==6.12.0
+gunicorn==23.0.0
+channels==4.3.1
+# daphne — для runserver в разработке: он поднимает ASGI и живой канал
+# работает так же, как на боксе. На боксе сайт держит gunicorn рабочими
+# uvicorn: их может быть несколько, а daphne — всегда один процесс.
+daphne==4.2.1
+uvicorn==0.38.0
+websockets==15.0.1
+channels-redis==4.3.0
+psycopg[binary]==3.3.6

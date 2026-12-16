@@ -1,0 +1,18 @@
+# Правила для корня сайта на виртуальном хостинге Спринтхоста.
+# Скопируй содержимое в файл .htaccess в ~/domains/example.ru/public_html/.
+# Директивы uWSGI взяты из базы знаний хостинга: help.sprinthost.ru/howto/htaccess
+
+RewriteEngine On
+
+# Всегда работаем по HTTPS.
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
+
+# Запуск Python-приложения через uWSGI.
+DirectoryIndex site.wsgi
+Options +ExecCGI
+AddHandler wsgi-script .wsgi
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /site.wsgi/$1 [QSA,PT,L]

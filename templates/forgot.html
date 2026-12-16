@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% load static %}{% load static %}{% block title %}Забыли пароль — Draw Verse{% endblock %}{% block content %}
+<main class="panel auth">
+<div class="auth-card">{% include '_faces.html' %}<div class="auth-form">{% if sent %}<h1>Запрос принят<span class="brand-dot">.</span>
+</h1>
+<p class="lead-note">Если на {{ email }} заведён аккаунт и почтовый сервис доступен, мы отправим ссылку на новый пароль. Она работает сутки.</p>
+<a class="button dark" href="{% url 'login' %}">Вернуться ко входу ↗</a>
+<p class="switch-note">Письма нет? Загляни в спам — или <a class="text-link" href="{% url 'forgot_password' %}">попробуй другой адрес ↗</a>
+</p>{% else %}<h1>Забыли пароль<span class="brand-dot">.</span>
+</h1>
+<p class="lead-note">Напиши почту, на которую заведён аккаунт, — пришлём ссылку.</p>
+{% if form.non_field_errors %}<p class="form-error">{{ form.non_field_errors|join:' ' }}</p>{% endif %}
+<form method="post">{% csrf_token %}{% for field in form %}<div class="field">
+<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<span class="form-error">{{ field.errors|join:' ' }}</span>{% endif %}
+</div>{% endfor %}<button class="button dark" type="submit">Прислать ссылку ↗</button>
+</form>
+<p class="switch-note">Вспомнил? <a class="text-link" href="{% url 'login' %}">Войти ↗</a>
+</p>{% endif %}</div>
+</div>
+</main>
+{% endblock %}{% block scripts %}<script src="{% static 'js/faces.js' %}">
+</script>{% endblock %}

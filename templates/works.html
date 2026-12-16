@@ -1,0 +1,41 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Все работы — Draw Verse{% endblock %}{% block content %}
+<main class="panel works" data-signed="{% if user.is_authenticated %}1{% endif %}" data-api="{% url 'works' %}">
+<h1>Все работы</h1>
+<p class="works-note" id="works-note"></p>
+<div class="works-actions">
+<button id="new-work" class="button dark">Новая работа ↗</button>
+</div>
+<div id="works-list" class="works-grid"></div>
+<dialog id="new-work-window" class="window">
+<form method="dialog" id="new-work-form">
+<h2>Новая работа</h2>
+<div class="field">
+<label for="work-title">Название</label>
+<input id="work-title" name="title" type="text" maxlength="60" placeholder="Без названия" autocomplete="off">
+</div>
+<div class="field">
+<label for="work-size">Размер холста</label>
+<select id="work-size" name="size">
+<option value="1200x800">Альбомный — 1200 × 800</option>
+<option value="800x1200">Портретный — 800 × 1200</option>
+<option value="1000x1000">Квадрат — 1000 × 1000</option>
+<option value="1600x900">Широкий — 1600 × 900</option>
+<option value="custom">Свой размер</option>
+</select>
+</div>
+<div class="field window-custom" id="work-custom" hidden>
+<label for="work-width">Ширина и высота, точек</label>
+<div class="window-pair">
+<input id="work-width" type="number" min="400" max="3000" step="10" value="1200">
+<input id="work-height" type="number" min="400" max="3000" step="10" value="800">
+</div>
+</div>
+<p class="form-error" id="work-error" hidden></p>
+<div class="window-row">
+<button class="button dark" value="create" id="work-create" type="submit">Создать ↗</button>
+<button class="button light" value="cancel" type="submit">Отмена</button>
+</div>
+</form>
+</dialog>{% csrf_token %}</main>
+{% endblock %}{% block scripts %}<script src="{% static 'js/works.js' %}">
+</script>{% endblock %}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Draw Verse: резервная копия базы
+After=network.target
+
+[Service]
+Type=oneshot
+User=draw
+Group=draw
+WorkingDirectory=/srv/draw-together
+EnvironmentFile=/srv/draw-together/.env
+ExecStart=/srv/draw-together/.venv/bin/python /srv/draw-together/manage.py backup
+NoNewPrivileges=true
+PrivateTmp=true

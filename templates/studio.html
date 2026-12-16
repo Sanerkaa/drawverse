@@ -1,0 +1,103 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Мастерская — Draw Verse{% endblock %}{% block meta %}{% if room %}{{ block.super }}{% else %}{% include '_meta.html' with title='Холст для рисования онлайн — Draw Verse' description='Рисуй онлайн прямо в браузере: кисти, маркер, акварель, заливка, фигуры и слои. Рисунки сохраняются в галерею, готовую картинку можно скачать в PNG.' %}{% endif %}{% endblock %}{% block content %}{% include '_studio_icons.html' %}
+<main class="studio" data-api="{% if room %}{% url 'strokes' room.code %}{% endif %}"{% if solo %} data-works="{% url 'works' %}" data-signed="{% if user.is_authenticated %}1{% endif %}"{% endif %}{% if room %} data-undo="{% url 'undo' room.code %}" data-redo="{% url 'redo' room.code %}" data-clear="{% url 'clear_mine' room.code %}" data-name="{% url 'name' room.code %}" data-title="{% url 'rename' room.code %}" data-invite="{% url 'invite' room.code %}" data-beat="{% url 'beat' room.code %}" data-live="/ws/rooms/{{ room.code }}/" data-layers="{% url 'add_layer' room.code %}"{% endif %}{% if user.is_authenticated %} data-account="{{ user.username }}"{% endif %}>
+<div class="studio-heading">
+<div>
+<h1><span id="room-title"{% if room %} role="button" tabindex="0" title="Нажми, чтобы переименовать комнату"{% endif %}>{% if solo %}Только ты и холст{% else %}{{ room.title }}{% endif %}</span><span class="brand-dot">.</span>
+</h1>
+</div>{% if room %}<div id="people" class="seats seats--room" data-ask="{% url 'ask_friend' %}" data-signed="{% if user.is_authenticated %}1{% endif %}"></div>{% endif %}
+<div class="studio-actions">{% if solo %}<button id="save" class="button light">Сохранить ✓</button><a class="button light" href="{% url 'gallery' %}">Все работы ↗</a>{% endif %}{% if room %}<button id="invite" class="button light">Пригласить ↗</button>
+<form method="post" action="{% url 'leave_room' room.code %}">{% csrf_token %}<button class="button light" type="submit">Выйти ↩</button>
+</form>{% endif %}<button id="download" class="button dark">Скачать PNG ↓</button>
+</div>
+</div>
+<div class="workspace">
+<aside class="toolbar">
+<section class="tool-section"><h2>Инструменты</h2><div class="tool-grid"><button class="tool-button" data-tool="brush" aria-pressed="true" title="Кисть" aria-label="Кисть"><svg><use href="#tool-brush"/></svg>
+</button>
+<button class="tool-button" data-tool="erase" aria-pressed="false" id="eraser" title="Ластик" aria-label="Ластик"><svg><use href="#tool-eraser"/></svg>
+</button>
+<button class="tool-button" data-tool="fill" aria-pressed="false" title="Заливка: закрасить область" aria-label="Заливка"><svg><use href="#tool-fill"/></svg>
+</button>
+<button class="tool-button tool-pick" data-tool="pick" aria-pressed="false" title="Пипетка: взять цвет с холста" aria-label="Пипетка"><svg><use href="#tool-pick"/></svg>
+</button></div></section>
+<section class="tool-section"><h2>Цвета</h2>
+<div class="swatches">
+<button data-color="#1d9e75" style="--swatch:#1d9e75" aria-pressed="false" title="Зелёный" aria-label="Зелёный">
+</button>
+<button data-color="#d85a30" style="--swatch:#d85a30" aria-pressed="false" title="Красный" aria-label="Красный">
+</button>
+<button data-color="#7f77dd" style="--swatch:#7f77dd" aria-pressed="false" title="Фиолетовый" aria-label="Фиолетовый">
+</button>
+<button data-color="#ef9f27" style="--swatch:#ef9f27" aria-pressed="false" title="Оранжевый" aria-label="Оранжевый">
+</button>
+<button data-color="#3e5ec6" style="--swatch:#3e5ec6" aria-pressed="false" title="Синий" aria-label="Синий">
+</button>
+<button data-color="#de7bae" style="--swatch:#de7bae" aria-pressed="false" title="Розовый" aria-label="Розовый">
+</button>
+<button data-color="#85bee8" style="--swatch:#85bee8" aria-pressed="false" title="Голубой" aria-label="Голубой">
+</button>
+<button data-color="#33312b" style="--swatch:#33312b" aria-pressed="false" title="Чёрный" aria-label="Чёрный">
+</button>
+<button data-color="#f4be82" style="--swatch:#f4be82" aria-pressed="false" title="Песочный" aria-label="Песочный">
+</button>
+</div>
+<div class="tool-row">
+<input id="color" type="color" value="#1d9e75" title="Свой цвет" aria-label="Свой цвет">{% if solo %}<button id="clear" class="tool-button" title="Очистить холст" aria-label="Очистить холст"><svg><use href="#tool-clear"/></svg>
+</button>{% endif %}{% if room %}<button id="clear-mine" class="tool-button" title="Убрать все свои штрихи" aria-label="Убрать все свои штрихи"><svg><use href="#tool-clear"/></svg>
+</button>{% endif %}</div>
+</section><section class="tool-section"><h2>Фигуры</h2><div class="tool-grid"><button class="tool-button" data-tool="line" aria-pressed="false" title="Линия" aria-label="Линия"><svg><use href="#tool-line"/></svg></button>
+<button class="tool-button" data-tool="rect" aria-pressed="false" title="Прямоугольник" aria-label="Прямоугольник"><svg><use href="#tool-rect"/></svg></button>
+<button class="tool-button" data-tool="ellipse" aria-pressed="false" title="Эллипс" aria-label="Эллипс"><svg><use href="#tool-ellipse"/></svg></button>
+<button class="tool-button" data-tool="triangle" aria-pressed="false" title="Треугольник" aria-label="Треугольник"><svg><use href="#tool-triangle"/></svg></button>
+<button class="tool-button" data-tool="diamond" aria-pressed="false" title="Ромб" aria-label="Ромб"><svg><use href="#tool-diamond"/></svg></button>
+<button class="tool-button" data-tool="arrow" aria-pressed="false" title="Стрелка" aria-label="Стрелка"><svg><use href="#tool-arrow"/></svg></button>
+<button class="tool-button" data-tool="star" aria-pressed="false" title="Звезда" aria-label="Звезда"><svg><use href="#tool-star"/></svg></button></div>
+</section>
+<section class="tool-section"><h2>История</h2><div class="tool-row"><button id="undo" class="tool-button" title="Назад" aria-label="Назад"><svg><use href="#tool-undo"/></svg>
+</button>
+<button id="redo" class="tool-button" title="Вперёд" aria-label="Вперёд"><svg><use href="#tool-redo"/></svg>
+</button></div></section></aside>
+<div class="canvas-wrap">
+<canvas id="canvas" width="1200" height="800" aria-label="Холст для рисования мышью или пальцем">
+</canvas>
+</div>
+<aside class="deck" aria-label="Настройки рисования">
+<div class="deck-cell">
+<label class="tool-label" for="brush">Кисть</label>
+<select id="brush" class="tool-input">{% for item in brushes %}<option value="{{ item.0 }}">{{ item.1 }}</option>{% endfor %}{% if mine %}<optgroup label="Мои кисти">{% for item in mine %}<option value="custom:{{ item.id }}">{{ item.title }}</option>{% endfor %}</optgroup>{% endif %}</select>
+<canvas id="brush-sample" class="brush-sample" width="220" height="52" aria-hidden="true">
+</canvas>
+<a class="text-link brush-link" href="{% url 'brushes' %}">Мастерская кистей ↗</a>
+</div>
+<div class="deck-cell">
+<label class="tool-label" for="width">Толщина <output id="width-value">6</output>
+</label>
+<input id="width" type="range" min="1" max="40" value="6">
+</div>
+<div class="deck-cell">
+<label class="tool-label" for="alpha">Плотность <output id="alpha-value">100%</output>
+</label>
+<input id="alpha" type="range" min="10" max="100" value="100">
+</div>
+<div class="deck-cell deck-layers">
+<label class="tool-label" for="add-layer">Слои</label>
+<div id="layers" class="layers"></div>
+<button id="add-layer" class="tool-button tool-wide" title="Новый слой поверх остальных"><svg><use href="#tool-plus"/></svg>Слой</button>
+</div>{% if room %}{% if not user.is_authenticated %}<div class="deck-cell">
+<label class="tool-label" for="name">Как тебя звать</label>
+<input id="name" class="tool-input" type="text" maxlength="24" placeholder="без имени" autocomplete="nickname">
+</div>{% endif %}{% if company %}<div class="deck-cell">
+<label class="tool-label" for="friend">Позвать друга</label>
+<select id="friend" class="tool-input">{% for item in company %}<option value="{{ item.person.username }}">{{ item.person.username }}</option>{% endfor %}</select>
+<button id="call-friend" class="tool-button tool-wide">Позвать ✉</button>
+</div>{% endif %}{% endif %}</aside>
+</div>
+<div class="studio-status">
+<span id="status" role="status">{% if solo %}Черновик сохраняется в этом браузере{% else %}Подключаемся к комнате…{% endif %}</span>
+</div>{{ mine|json_script:"my-brushes" }}{% csrf_token %}</main>
+{% endblock %}{% block scripts %}<script src="{% static 'js/paint.js' %}">
+</script>
+<script src="{% static 'js/sliders.js' %}" defer>
+</script>
+<script src="{% static 'js/studio.js' %}">
+</script><script src="{% static 'js/brush-picker.js' %}"></script>{% endblock %}

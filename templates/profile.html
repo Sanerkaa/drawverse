@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Профиль — Draw Verse{% endblock %}{% block content %}
+<main class="panel">
+<h1>Настроить профиль</h1>
+<p class="works-note">Имя пользователя <strong>{{ user.username }}</strong>{% if user.email %}, почта <strong>{{ user.email }}</strong>{% endif %}.</p>
+{% if not confirmed %}<div class="notice">
+<p>Почта не подтверждена — друзей искать и добавлять пока нельзя.</p>
+<form method="post" action="{% url 'resend_confirmation' %}">{% csrf_token %}<button class="button light" type="submit">Отправить письмо ещё раз</button>
+</form>
+</div>{% endif %}
+<h2>Картинка профиля</h2>
+<p class="works-note">Её увидят друзья и те, с кем рисуешь в комнате. Берём квадрат из середины и ужимаем до 96×96.</p>
+<div class="avatar-row">
+<span class="avatar avatar--big" id="avatar-shot">{% if avatar %}<img src="{% url 'avatar' user.username %}?v={{ avatar.updated_at|date:'U' }}" alt="">{% else %}{{ user.username|first|upper }}{% endif %}</span>
+<label class="button light" for="avatar-file">Выбрать картинку</label>
+<input id="avatar-file" type="file" accept="image/*" hidden>
+<button class="button light" id="avatar-drop"{% if not avatar %} hidden{% endif %}>Убрать</button>
+</div>
+<p class="small-note" id="avatar-note"></p>
+<h2>Сменить пароль</h2>
+{% if changed %}<p class="works-note">Пароль обновлён. Из аккаунта тебя не выкинуло.</p>{% endif %}
+{% if form.non_field_errors %}<p class="form-error">{{ form.non_field_errors|join:' ' }}</p>{% endif %}
+<form method="post">{% csrf_token %}{% for field in form %}<div class="field">
+<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<span class="helptext">{{ field.help_text|safe }}</span>{% endif %}{% if field.errors %}<span class="form-error">{{ field.errors|join:' ' }}</span>{% endif %}
+</div>{% endfor %}<button class="button dark" type="submit">Сменить пароль ↗</button>
+</form>{% csrf_token %}</main>
+{% endblock %}{% block scripts %}<script src="{% static 'js/avatar.js' %}">
+</script>{% endblock %}

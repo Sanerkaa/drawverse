@@ -1,0 +1,81 @@
+{% comment %}Стайка, которая смотрит на форму. Лица разные нарочно: одинаковые
+читались как один персонаж в четырёх экземплярах. Зрачки наводит faces.js через
+--px/--py, мимику и наклон переключают переменные настроения в CSS.{% endcomment %}
+<svg class="sprite" aria-hidden="true">
+<symbol id="icon-eye" viewBox="0 0 24 24">
+<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+<circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+</symbol>
+<symbol id="icon-eye-off" viewBox="0 0 24 24">
+<path d="M2.5 12S6 5.8 12 5.8c1.6 0 3 .4 4.2 1M21.5 12s-3.5 6.2-9.5 6.2c-1.7 0-3.1-.5-4.3-1.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M9.6 9.7a3.1 3.1 0 0 0 4.3 4.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+<path d="M4.5 19.5 19.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+</symbol>
+</svg>
+<div class="auth-art" data-mood="idle" aria-hidden="true">
+<svg viewBox="0 0 320 250">
+<ellipse cx="150" cy="222" rx="120" ry="9" fill="#e9e5db"/>
+<g class="mate mate--tall">
+<rect x="86" y="68" width="56" height="146" rx="7" fill="#5350b9"/>
+<g class="face" transform="translate(114 110)">
+<g class="eyes is-open">
+<circle class="pupil" cx="-9" cy="0" r="3.6" fill="#fdfbf5"/>
+<circle class="pupil" cx="9" cy="0" r="3.6" fill="#fdfbf5"/>
+</g>
+<path class="eyes is-shut" d="M-15 0q6 7 12 0M3 0q6 7 12 0" fill="none" stroke="#fdfbf5" stroke-width="3" stroke-linecap="round"/>
+<path class="mouth is-smile" d="M-6 14q6 7 12 0" fill="none" stroke="#fdfbf5" stroke-width="3" stroke-linecap="round"/>
+<path class="mouth is-flat" d="M-5 16h10" fill="none" stroke="#fdfbf5" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="mouth is-o" cx="0" cy="17" rx="3.6" ry="4.6" fill="#fdfbf5"/>
+</g>
+</g>
+<g class="mate mate--ink">
+<rect x="138" y="92" width="54" height="122" rx="27" fill="#33312f"/>
+<g class="face" transform="translate(165 132)">
+<g class="eyes is-open">
+<circle cx="-9.5" cy="0" r="7" fill="#fdfbf5"/>
+<circle cx="9.5" cy="0" r="7" fill="#fdfbf5"/>
+<circle class="pupil" cx="-9.5" cy="0" r="3.4" fill="#33312f"/>
+<circle class="pupil" cx="9.5" cy="0" r="3.4" fill="#33312f"/>
+</g>
+<path class="eyes is-shut" d="M-16 0q6.5 7 13 0M3 0q6.5 7 13 0" fill="none" stroke="#fdfbf5" stroke-width="3" stroke-linecap="round"/>
+<g class="eyes is-peek">
+<path d="M-16 0q6.5 7 13 0" fill="none" stroke="#fdfbf5" stroke-width="3" stroke-linecap="round"/>
+<circle cx="9.5" cy="0" r="7.5" fill="#fdfbf5"/>
+<circle class="pupil" cx="9.5" cy="0" r="3.6" fill="#33312f"/>
+</g>
+<path class="mouth is-smile" d="M-7 16q7 8 14 0" fill="none" stroke="#fdfbf5" stroke-width="3" stroke-linecap="round"/>
+<path class="mouth is-flat" d="M-6 18h12" fill="none" stroke="#fdfbf5" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="mouth is-o" cx="0" cy="18" rx="4.4" ry="5.4" fill="#fdfbf5"/>
+</g>
+</g>
+<g class="mate mate--sun">
+<path d="M188 214v-68a26 26 0 0 1 52 0v68z" fill="#e5b947"/>
+<g class="face" transform="translate(212 158)">
+<g class="eyes is-open">
+<circle class="pupil" cx="-4" cy="-2" r="3.2" fill="#33312f"/>
+</g>
+<path class="eyes is-shut" d="M-10 -2q6 6 12 0" fill="none" stroke="#33312f" stroke-width="2.8" stroke-linecap="round"/>
+<path class="mouth is-smile" d="M0 13h31" fill="none" stroke="#33312f" stroke-width="3" stroke-linecap="round"/>
+<path class="mouth is-flat" d="M0 15h13" fill="none" stroke="#33312f" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="mouth is-o" cx="4" cy="14" rx="4" ry="5" fill="#33312f"/>
+</g>
+</g>
+<g class="mate mate--rose">
+<path d="M58 214a62 62 0 0 1 124 0z" fill="#ee9cb6"/>
+<g class="face" transform="translate(118 180)">
+<g class="eyes is-open">
+<circle class="pupil" cx="-13" cy="0" r="3.6" fill="#33312f"/>
+<circle class="pupil" cx="13" cy="0" r="3.6" fill="#33312f"/>
+</g>
+<path class="eyes is-shut" d="M-19 0q6 6 12 0M7 0q6 6 12 0" fill="none" stroke="#33312f" stroke-width="3" stroke-linecap="round"/>
+<g class="mouth is-smile" fill="#33312f">
+<circle cx="-8" cy="15" r="1.9"/>
+<circle cx="0" cy="16" r="1.9"/>
+<circle cx="8" cy="15" r="1.9"/>
+</g>
+<path class="mouth is-flat" d="M-8 17h16" fill="none" stroke="#33312f" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="mouth is-o" cx="0" cy="17" rx="4.6" ry="5.6" fill="#33312f"/>
+</g>
+</g>
+</svg>
+</div>

@@ -1,0 +1,39 @@
+# Описание тестового экземпляра для Render: New → Blueprint → этот репозиторий.
+# Сервис, база и переменные создаются по этому файлу, руками ничего заполнять не нужно.
+# Бесплатные тарифы Render: веб-сервис засыпает без трафика, у базы ограниченный
+# срок жизни. Для постоянной работы меняй plan и подключай внешнюю PostgreSQL.
+databases:
+  - name: draw-together-db
+    databaseName: drawverse
+    user: drawverse
+    plan: free
+    region: frankfurt
+
+services:
+  - type: web
+    name: draw-together
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /health/
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput
+    startCommand: daphne -b 0.0.0.0 -p $PORT config.asgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DJANGO_DEBUG
+        value: 0
+      # Ключ придумывает сам Render и никому не показывает.
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # Домен Render выдаёт с сертификатом, поэтому сразу закрываем куки и редирект.
+      - key: DJANGO_HTTPS
+        value: 1
+      - key: DATABASE_URL
+        fromDatabase:
+          name: draw-together-db
+          property: connectionString
+      # Свой домен добавляется сюда через запятую; домен Render подхватывается сам.
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false

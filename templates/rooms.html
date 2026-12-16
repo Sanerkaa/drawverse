@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Комнаты — Draw Verse{% endblock %}{% block content %}
+<main class="panel">
+<h1>Комнаты</h1>
+<p class="works-note">Срок хранения комнаты 1 месяц</p>
+{% if rows %}<ul class="card-list">{% for row in rows %}<li>
+<span>{{ row.room.title }}</span>
+<span class="room-facts">{{ row.last_seen|date:"j E, H:i" }} · штрихов: {{ row.strokes }}{% if row.game %} · игра: {% if row.game == 'done' %}сыграна{% else %}идёт{% endif %}{% endif %}</span>
+{% if row.game %}<a class="button light" href="{% url 'play' row.room.code %}">{% if row.game == 'done' %}Цепочки ↗{% else %}Игра ↗{% endif %}</a>{% endif %}<a class="button light" href="{% url 'room' row.room.code %}">Открыть ↗</a>
+</li>{% endfor %}</ul>{% else %}<p class="small-note">Пока пусто. Создай комнату на главной и позови друзей.</p>{% endif %}
+</main>
+{% endblock %}

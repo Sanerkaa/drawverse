@@ -1,0 +1,10 @@
+{% load static %}{% with site=request.scheme|add:'://'|add:request.get_host %}<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site }}{{ request.path }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Draw Verse">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site }}{{ request.path }}">
+<meta property="og:image" content="{{ site }}{% static 'img/logo.png' %}">
+{% endwith %}

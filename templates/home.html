@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% block title %}Draw Verse — рисовать онлайн вместе с друзьями{% endblock %}{% block meta %}{% include '_meta.html' with title='Draw Verse — рисовать онлайн вместе с друзьями' description='Бесплатная онлайн-рисовалка: рисуй в одиночку или с друзьями на общем холсте в реальном времени и играй в «Испорченный телефон» с рисунками. Без регистрации.' %}{% endblock %}{% block content %}
+<main class="landing creative-home">
+<header class="creative-intro"><h1>Что сегодня <em>нарисуем?</em></h1></header>
+<section class="creative-table" aria-label="Выбери, как рисовать">
+<a class="creative-card creative-solo" href="{% url 'solo' %}">
+<div class="creative-card-top"><h2>Свой холст</h2><span class="creative-arrow" aria-hidden="true">↗</span></div>
+<div class="creative-sheet"><svg viewBox="0 0 400 330" role="img" aria-label="Нарисованный цветок">
+<path d="M200 270Q220 210 192 160 M205 229Q155 191 149 219Q165 240 205 239 M203 207Q256 166 259 197Q241 220 203 219" fill="none" stroke="#488775" stroke-width="9" stroke-linecap="round"/>
+<g fill="#edb9e5" stroke="#33312f" stroke-width="3">
+<ellipse cx="196" cy="85" rx="31" ry="49"/>
+<ellipse cx="242" cy="117" rx="49" ry="31" transform="rotate(-22 242 117)"/>
+<ellipse cx="224" cy="169" rx="30" ry="47" transform="rotate(-30 224 169)"/>
+<ellipse cx="167" cy="168" rx="30" ry="46" transform="rotate(32 167 168)"/>
+<ellipse cx="147" cy="116" rx="48" ry="30" transform="rotate(22 147 116)"/>
+</g>
+<circle cx="196" cy="128" r="32" fill="#f5d261" stroke="#33312f" stroke-width="3"/>
+<circle cx="185" cy="123" r="3"/>
+<circle cx="207" cy="123" r="3"/>
+<path d="M184 138Q196 151 209 137" fill="none" stroke="#33312f" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+<div class="creative-card-bottom"><span class="button dark">Рисовать ↗</span></div>
+</a>
+<div class="creative-together">
+<article class="creative-card creative-room"><div class="creative-card-top"><h2>Общий холст</h2><span class="creative-mini-people" aria-hidden="true">☺ ☺ ☺</span></div>
+<svg class="creative-room-art" viewBox="0 0 320 85" aria-hidden="true"><path d="M20 61Q50 5 94 41T163 34T238 42" fill="none" stroke="#488775" stroke-width="10" stroke-linecap="round"/><path d="m72 20 0 22 7-7 7 12 5-3-7-12 10-2Z" fill="#7f77dd" stroke="#fff" stroke-width="2"/><path d="m218 49 0 22 7-7 7 12 5-3-7-12 10-2Z" fill="#d85a30" stroke="#fff" stroke-width="2"/><text x="97" y="19" fill="#7f77dd" font-size="12">Ты</text><text x="244" y="76" fill="#b14b2a" font-size="12">Друг</text></svg>
+
+<form method="post" action="{% url 'create_room' %}">{% csrf_token %}<input type="hidden" name="title" value="Наша мастерская"><button class="creative-link" type="submit">Создать комнату <span>↗</span></button></form></article>
+<article class="creative-card creative-game"><div class="creative-card-top"><h2>Испорченный телефон</h2><span aria-hidden="true">〰</span></div>
+<div class="creative-chain" aria-hidden="true"><span>«Кот<br>на луне»</span><b>→</b><span class="creative-cat">☾<small>ฅ</small></span><b>→</b><span>«Космический<br>пушистик?»</span></div>
+
+<form method="post" action="{% url 'create_room' %}">{% csrf_token %}<input type="hidden" name="title" value="Испорченный телефон"><input type="hidden" name="next" value="play"><button class="creative-link" type="submit">Собрать игру <span>↗</span></button></form></article>
+</div></section>
+<a class="creative-brushes" href="{% url 'brushes' %}"><svg viewBox="0 0 210 66" aria-hidden="true"><path d="M9 40Q36 3 65 33T122 25" stroke="#7f77dd" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M85 48Q115 7 149 34T198 22" stroke="#ef9f27" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="1 10"/></svg><div><h2>Кисть с твоим характером</h2><p>Собери свою в мастерской кистей.</p></div><span class="creative-brush-link">Попробовать <span>↗</span></span></a>
+</main>
+{% endblock %}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Ежедневная уборка забытых комнат Draw Verse
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+# Бокс могли выключить или перезагрузить: пропущенную уборку доделываем при
+# первой возможности, а не ждём следующих суток.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

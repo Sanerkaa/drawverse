@@ -1,0 +1,181 @@
+{% comment %}«Как играть»: пять сценок с теми же фигурами, что стоят на входе.
+Крутит их howto.js, вся анимация — ключевые кадры в CSS; скрытая сценка не
+анимируется сама по себе, поэтому каждая начинается заново, когда её открывают.
+Анимируемая группа не несёт собственный transform-атрибут: CSS-трансформация
+заменила бы его целиком и утащила фигуру в угол. Поворот и сдвиг — на обёртке.{% endcomment %}
+<div class="howto">
+<div class="howto-stage">
+
+<div class="howto-slide" data-step="1">
+<svg viewBox="0 0 320 170" aria-hidden="true">
+<ellipse cx="160" cy="150" rx="118" ry="7" fill="#e6e2f2"/>
+<g class="howto-rise">
+<g class="howto-alive">
+<path d="M52 144a34 34 0 0 1 68 0z" fill="#ee9cb6"/>
+<circle class="howto-eye" cx="76" cy="126" r="3.2" fill="#33312f"/>
+<circle class="howto-eye" cx="96" cy="126" r="3.2" fill="#33312f"/>
+<path d="M79 136q7 7 14 0" fill="none" stroke="#33312f" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</g>
+<g class="howto-rise">
+<g class="howto-alive howto-alive--late">
+<rect x="112" y="72" width="38" height="72" rx="5" fill="#5350b9"/>
+<circle class="howto-eye howto-eye--late" cx="123" cy="100" r="3.2" fill="#fdfbf5"/>
+<circle class="howto-eye howto-eye--late" cx="139" cy="100" r="3.2" fill="#fdfbf5"/>
+<path d="M125 112q6 6 12 0" fill="none" stroke="#fdfbf5" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</g>
+<defs>
+<clipPath id="howto-trail" clipPathUnits="userSpaceOnUse">
+<rect class="howto-trail-mask" x="158" y="62" width="70" height="60"/>
+</clipPath>
+</defs>
+<path clip-path="url(#howto-trail)" d="M164 104q28-30 56-4" fill="none" stroke="#bdb7d4" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 8"/>
+<g class="howto-enter">
+<g class="howto-alive">
+<rect x="212" y="88" width="40" height="56" rx="20" fill="#33312f"/>
+<circle cx="223" cy="110" r="5" fill="#fdfbf5"/>
+<circle cx="241" cy="110" r="5" fill="#fdfbf5"/>
+<circle cx="224" cy="110" r="2.4" fill="#33312f"/>
+<circle cx="242" cy="110" r="2.4" fill="#33312f"/>
+<path d="M225 124q7 7 14 0" fill="none" stroke="#fdfbf5" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(268 74)">
+<g class="howto-pop howto-pop--late">
+<circle r="15" fill="#e5b947"/>
+<path d="M-7 0h14M0 -7v14" stroke="#33312f" stroke-width="3" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
+<p class="howto-step"><b>1. Позовите компанию</b>Скиньте друзьям ссылку. Вдвоём — уже игра.</p>
+</div>
+
+<div class="howto-slide" data-step="2" hidden>
+<svg viewBox="0 0 320 170" aria-hidden="true">
+<ellipse cx="160" cy="150" rx="118" ry="7" fill="#e6e2f2"/>
+<g class="howto-alive">
+<path d="M78 144a36 36 0 0 1 72 0z" fill="#ee9cb6"/>
+<circle class="howto-eye" cx="103" cy="122" r="3.4" fill="#33312f"/>
+<circle class="howto-eye" cx="125" cy="122" r="3.4" fill="#33312f"/>
+<path d="M106 133q8 8 16 0" fill="none" stroke="#33312f" stroke-width="2.8" stroke-linecap="round"/>
+</g>
+<g transform="rotate(-4 220 96)">
+<rect x="170" y="54" width="100" height="84" rx="3" fill="#fffdf7" stroke="#ded9cd" stroke-width="1.5"/>
+<path class="howto-write" d="M186 84q10-9 20 0t20 0 20 0" fill="none" stroke="#7770b7" stroke-width="3.4" stroke-linecap="round"/>
+<path class="howto-write howto-write--late" d="M186 106q10-8 20 0t20 0" fill="none" stroke="#7770b7" stroke-width="3.4" stroke-linecap="round"/>
+</g>
+<g class="howto-hand">
+<g transform="rotate(34 232 100)">
+<rect x="228" y="46" width="9" height="46" rx="3" fill="#a2704a"/>
+<rect x="228" y="90" width="9" height="8" fill="#e7d2b4"/>
+<path d="M228 98h9l-4.5 10z" fill="#33312f"/>
+</g>
+</g>
+</svg>
+<p class="howto-step"><b>2. Придумайте фразу</b>Любую. Чем страннее, тем веселее.</p>
+</div>
+
+<div class="howto-slide" data-step="3" hidden>
+<svg viewBox="0 0 320 170" aria-hidden="true">
+<ellipse cx="160" cy="150" rx="118" ry="7" fill="#e6e2f2"/>
+<g class="howto-alive">
+<rect x="36" y="72" width="38" height="72" rx="5" fill="#5350b9"/>
+<circle class="howto-eye" cx="47" cy="100" r="3.2" fill="#fdfbf5"/>
+<circle class="howto-eye" cx="63" cy="100" r="3.2" fill="#fdfbf5"/>
+<path d="M49 112q6 6 12 0" fill="none" stroke="#fdfbf5" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+<g class="howto-alive howto-alive--late">
+<path d="M246 144v-46a22 22 0 0 1 44 0v46z" fill="#e5b947"/>
+<circle class="howto-eye howto-eye--late" cx="261" cy="106" r="3.2" fill="#33312f"/>
+<path d="M265 120h31" fill="none" stroke="#33312f" stroke-width="2.8" stroke-linecap="round"/>
+</g>
+<g transform="rotate(-3 150 100)">
+<g class="howto-pass">
+<rect x="108" y="66" width="84" height="66" rx="3" fill="#fffdf7" stroke="#ded9cd" stroke-width="1.5"/>
+<path class="howto-doodle" d="M126 116q14-40 30-20t24-6" fill="none" stroke="#488775" stroke-width="3.4" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
+<p class="howto-step"><b>3. Сосед рисует</b>Ему достанется ваша фраза и пара минут.</p>
+</div>
+
+<div class="howto-slide" data-step="4" hidden>
+<svg viewBox="0 0 320 170" aria-hidden="true">
+<ellipse cx="160" cy="150" rx="118" ry="7" fill="#e6e2f2"/>
+<g transform="rotate(3 108 100)">
+<rect x="58" y="62" width="100" height="76" rx="3" fill="#fffdf7" stroke="#ded9cd" stroke-width="1.5"/>
+<circle cx="106" cy="92" r="15" fill="#e5b947" stroke="#33312f" stroke-width="2"/>
+<path d="M100 88v.1M112 88v.1" stroke="#33312f" stroke-width="3" stroke-linecap="round"/>
+<path d="M100 97q6 6 12 0" fill="none" stroke="#33312f" stroke-width="2" stroke-linecap="round"/>
+<path d="M74 124q16-16 32-4t34-10" fill="none" stroke="#488775" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g class="howto-alive">
+<rect x="196" y="76" width="46" height="68" rx="23" fill="#33312f"/>
+<circle class="howto-eye" cx="210" cy="104" r="5.5" fill="#fdfbf5"/>
+<circle class="howto-eye" cx="228" cy="104" r="5.5" fill="#fdfbf5"/>
+<circle class="howto-peek" cx="207" cy="104" r="2.6" fill="#33312f"/>
+<circle class="howto-peek" cx="225" cy="104" r="2.6" fill="#33312f"/>
+<ellipse cx="219" cy="122" rx="4.5" ry="5.5" fill="#fdfbf5"/>
+</g>
+<g transform="translate(272 92)">
+<g class="howto-pop">
+<circle r="18" fill="#eeeaf5" stroke="#d6cfe8" stroke-width="1.5"/>
+<!-- Знак посажен по своим чернилам, а не по клетке буквы: у Caveat «?»
+     сильно смещён вправо внутри неё, и text-anchor сам по себе ставит
+     по центру клетку, а глаз видит чернила. Смещения померены по
+     этому начертанию: чернила уходят на 2.6 влево и 11.4 вправо от
+     опоры и на 22 вверх от базовой линии. -->
+<text x="-4.4" y="11" text-anchor="middle" font-family="Caveat,cursive" font-size="30" font-weight="700" fill="#7770b7">?</text>
+</g>
+</g>
+</svg>
+<p class="howto-step"><b>4. Угадайте рисунок</b>Опишите словами то, что видите. Дальше по кругу.</p>
+</div>
+
+<div class="howto-slide" data-step="5" hidden>
+<svg viewBox="0 0 320 170" aria-hidden="true">
+<g transform="rotate(-3 92 42)">
+<g class="howto-fall">
+<rect x="46" y="16" width="92" height="46" rx="3" fill="#fffdf7" stroke="#ded9cd" stroke-width="1.5"/>
+<path d="M60 32h46M60 46h26" stroke="#7770b7" stroke-width="3.4" stroke-linecap="round"/>
+</g>
+</g>
+<path class="howto-link" d="M92 67v13" stroke="#cfc9bc" stroke-width="2.5" stroke-linecap="round"/>
+<g transform="rotate(2 108 112)">
+<g class="howto-fall howto-fall--2">
+<rect x="62" y="84" width="92" height="56" rx="3" fill="#fffdf7" stroke="#ded9cd" stroke-width="1.5"/>
+<path d="M108 134v-20" stroke="#488775" stroke-width="2.6" stroke-linecap="round"/>
+<g fill="#edb9e5" stroke="#33312f" stroke-width="1.4">
+<ellipse cx="108" cy="94" rx="5" ry="7.5"/>
+<ellipse cx="116.6" cy="100.2" rx="5" ry="7.5" transform="rotate(72 116.6 100.2)"/>
+<ellipse cx="113.3" cy="110.4" rx="5" ry="7.5" transform="rotate(144 113.3 110.4)"/>
+<ellipse cx="102.7" cy="110.4" rx="5" ry="7.5" transform="rotate(216 102.7 110.4)"/>
+<ellipse cx="99.4" cy="100.2" rx="5" ry="7.5" transform="rotate(288 99.4 100.2)"/>
+</g>
+<circle cx="108" cy="103" r="4.6" fill="#f5d261" stroke="#33312f" stroke-width="1.4"/>
+</g>
+</g>
+<g transform="rotate(-2 226 94)">
+<g class="howto-fall howto-fall--3">
+<rect x="180" y="70" width="92" height="46" rx="3" fill="#fffdf7" stroke="#ded9cd" stroke-width="1.5"/>
+<path d="M194 86h24M194 100h50" stroke="#7770b7" stroke-width="3.4" stroke-linecap="round"/>
+</g>
+</g>
+<defs>
+<clipPath id="howto-chain" clipPathUnits="userSpaceOnUse">
+<rect class="howto-link-mask" x="157" y="94" width="24" height="16"/>
+</clipPath>
+</defs>
+<path clip-path="url(#howto-chain)" d="M159 106q11.5-15 18.5 0" fill="none" stroke="#cfc9bc" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7"/>
+</svg>
+<p class="howto-step"><b>5. Смотрим, что вышло</b>В конце открываются все цепочки разом.</p>
+</div>
+
+</div>
+<div class="howto-bar">
+<button class="howto-arrow" type="button" data-howto="back" aria-label="Предыдущий шаг">◀</button>
+<div class="howto-dots" id="howto-dots"></div>
+<button class="howto-arrow" type="button" data-howto="next" aria-label="Следующий шаг">▶</button>
+</div>
+</div>
